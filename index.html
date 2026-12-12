@@ -1,0 +1,1903 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="theme-color" content="#082e26" />
+<meta name="description" content="يا مال العز، مبادرة وطنية تفاعلية من متوسطة وثانوية الحقو والتربية الفكرية بتعليم جازان بإشراف مديرة المدرسة عيده شيبان، لإهداء رسائل شكر ووفاء لجنودنا البواسل." />
+<title>يا مال العز | متوسطة وثانوية الحقو والتربية الفكرية — تعليم جازان</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg-deep:#072a23;
+  --bg-emerald:#0f3e33;
+  --bg-mid:#14493c;
+  --gold:#d9bd73;
+  --gold-soft:#c8a65a;
+  --gold-light:#fff3cf;
+  --mint-card:rgba(227,241,235,.94);
+  --mint-card-solid:#e4f1eb;
+  --ink:#09372e;
+  --muted:#33594f;
+  --white:#f8fbf9;
+  --border-gold:rgba(217,189,115,.52);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{
+  min-height:100%;
+  background:var(--bg-deep);
+  color:var(--white);
+  font-family:'Tajawal',Tahoma,Arial,sans-serif;
+  line-height:1.75;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit;color:inherit}
+img{max-width:100%;display:block}
+[hidden]{display:none!important}
+
+/* ===== Sticky Top Header ===== */
+header.top{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(7,42,35,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(217,189,115,.26);
+  padding:11px 22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+}
+.brand{
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+}
+.brand-icon{
+  width:40px;
+  height:40px;
+  border-radius:12px;
+  border:1px solid var(--border-gold);
+  background:rgba(217,189,115,.1);
+  color:var(--gold-light);
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+}
+.brand-icon svg{width:22px;height:22px}
+.brand span{
+  display:flex;
+  flex-direction:column;
+  font-weight:800;
+  font-size:17px;
+  color:#fff8e6;
+  line-height:1.25;
+}
+.brand small{
+  font-weight:500;
+  font-size:12.5px;
+  color:rgba(248,251,249,.72);
+}
+header.top nav{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+header.top nav a{
+  font-size:15px;
+  font-weight:700;
+  padding:7px 16px;
+  border-radius:999px;
+  color:#eef6f2;
+  transition:background .2s,border-color .2s,transform .15s;
+}
+header.top nav a:hover,header.top nav a.active{
+  background:rgba(217,189,115,.16);
+  color:var(--gold-light);
+}
+header.top nav a.pill{
+  border:1px solid var(--border-gold);
+  background:rgba(255,255,255,.04);
+}
+
+/* ===== Floating Bottom-Left Media Controls ===== */
+.media-controls{
+  position:fixed;
+  bottom:16px;
+  left:16px;
+  z-index:60;
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.sound{
+  border:1px solid var(--border-gold);
+  background:rgba(10,44,36,.88);
+  color:#fff8e6;
+  padding:8px 16px;
+  border-radius:999px;
+  font-size:13.5px;
+  font-weight:700;
+  cursor:pointer;
+  backdrop-filter:blur(8px);
+  box-shadow:0 8px 22px rgba(0,0,0,.35);
+  transition:transform .15s,background .2s;
+}
+.sound:hover{transform:translateY(-2px);background:rgba(20,73,60,.95)}
+.sound.light{
+  background:#f7f1de;
+  color:#0a3b31;
+  border-color:#d5ba76;
+}
+
+/* ===== Main Atmospheric Stage ===== */
+main.site-pages{
+  position:relative;
+  isolation:isolate;
+  min-height:calc(100vh - 64px);
+}
+.bg-stage{
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  overflow:hidden;
+  background:#0a3229;
+}
+.bg-photo{
+  position:absolute;
+  inset:-4%;
+  background:url('assets/soldier-cover.jpg') center 22%/cover no-repeat;
+  filter:brightness(.58) saturate(.92);
+  transform:scale(1.04);
+  animation:kenBurns 22s ease-in-out infinite alternate;
+}
+body.motion-paused .bg-photo{animation-play-state:paused}
+@keyframes kenBurns{
+  0%{transform:scale(1.03) translate(0,0)}
+  100%{transform:scale(1.11) translate(-1.2%,-1%)}
+}
+.bg-wash{
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(16,86,70,.35), rgba(6,38,31,.82) 78%),
+    linear-gradient(180deg, rgba(7,42,35,.48) 0%, rgba(10,54,44,.65) 50%, rgba(7,40,33,.92) 100%);
+}
+
+/* ===== Curtains Transition ===== */
+#curtains{
+  position:fixed;
+  inset:0;
+  z-index:90;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  pointer-events:none;
+}
+#curtains .leaf{
+  background:linear-gradient(160deg,#062922,#0f4639);
+  border-inline-end:2px solid var(--gold);
+  box-shadow:0 0 40px rgba(0,0,0,.6);
+}
+#curtains .leaf:last-child{
+  border-inline-end:none;
+  border-inline-start:2px solid var(--gold);
+}
+
+/* ===== Click Spark (Saudi Map + Hearts) ===== */
+.click-spark{
+  position:fixed;
+  z-index:95;
+  pointer-events:none;
+  transform:translate(-50%,-50%);
+  animation:sparkRise .88s ease-out forwards;
+}
+.click-spark svg{width:34px;height:28px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
+.click-spark span{
+  position:absolute;
+  top:-6px;
+  font-size:12px;
+  color:#ffe9a6;
+}
+.click-spark span:first-of-type{right:-8px}
+.click-spark span:last-of-type{left:-8px;top:14px}
+@keyframes sparkRise{
+  0%{opacity:0;transform:translate(-50%,-30%) scale(.5)}
+  25%{opacity:1;transform:translate(-50%,-75%) scale(1.08)}
+  100%{opacity:0;transform:translate(-50%,-150%) scale(.85)}
+}
+
+/* ==================== VIEW 1: START ==================== */
+section.welcome{
+  min-height:calc(100vh - 64px);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:space-between;
+  text-align:center;
+  padding:42px 20px 84px;
+  gap:28px;
+}
+.reference-cover{
+  margin-top:clamp(14px,4vh,46px);
+  max-width:780px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:14px;
+}
+.cover-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:6px 18px;
+  border-radius:999px;
+  background:rgba(7,42,35,.68);
+  border:1px solid var(--border-gold);
+  color:var(--gold-light);
+  font-size:15px;
+  font-weight:700;
+}
+.reference-cover h1{
+  font-family:'Amiri',serif;
+  font-weight:700;
+  font-size:clamp(44px,7.4vw,86px);
+  line-height:1.25;
+  color:#ffffff;
+  text-shadow:0 10px 34px rgba(0,0,0,.55);
+}
+.reference-cover h1 span{
+  display:block;
+  font-size:clamp(28px,4.5vw,52px);
+  color:var(--gold-light);
+  margin-top:4px;
+}
+.reference-cover p{
+  font-size:clamp(17px,2.2vw,22px);
+  color:#eaf5f0;
+  max-width:600px;
+  text-shadow:0 4px 14px rgba(0,0,0,.45);
+}
+
+.entry-controls{
+  width:min(760px,100%);
+  background:rgba(7,42,35,.78);
+  backdrop-filter:blur(12px);
+  border:1px solid var(--border-gold);
+  border-radius:24px;
+  padding:22px 24px 24px;
+  box-shadow:0 22px 54px rgba(0,0,0,.42);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:16px;
+}
+.cover-school{
+  font-size:clamp(18px,2.5vw,23px);
+  font-weight:800;
+  color:#fffdf6;
+}
+.cover-credits{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:14px 28px;
+}
+.cover-credits span{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.cover-credits small{
+  font-size:12.5px;
+  color:var(--gold);
+}
+.cover-credits strong{
+  font-size:17px;
+  font-weight:800;
+  color:#fff;
+}
+.cover-credits i{
+  width:1px;
+  height:32px;
+  background:rgba(217,189,115,.4);
+}
+#direct-entry{
+  background:linear-gradient(125deg,#f8e4a8,#d7ae5b);
+  color:#083229;
+  border:none;
+  border-radius:999px;
+  padding:14px 36px;
+  font-size:19px;
+  font-weight:800;
+  cursor:pointer;
+  box-shadow:0 12px 30px rgba(0,0,0,.35);
+  transition:transform .18s,filter .18s;
+}
+#direct-entry:hover{transform:translateY(-2px);filter:brightness(1.06)}
+
+/* ==================== VIEW 2 & 3 SHARED FRAME ==================== */
+section.national-page{
+  max-width:1020px;
+  margin:22px auto 48px;
+  padding:28px 26px 38px;
+  border-radius:26px;
+  border:1.5px solid var(--border-gold);
+  background:rgba(9,54,44,.64);
+  backdrop-filter:blur(7px);
+  box-shadow:0 24px 64px rgba(0,0,0,.38);
+  display:flex;
+  flex-direction:column;
+  gap:26px;
+}
+
+/* Identity Header inside #journey and #replies */
+.page-identity{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  gap:18px;
+  position:relative;
+}
+.school-block{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:16px;
+  position:relative;
+}
+.school-block .seal{
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  border:1.5px solid var(--border-gold);
+  background:rgba(7,42,35,.68);
+  color:var(--gold-light);
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+}
+.school-block .seal svg{width:24px;height:24px}
+.school-block small{
+  display:block;
+  color:var(--gold-light);
+  font-size:14.5px;
+  font-weight:700;
+  margin-bottom:4px;
+}
+.school-block h2{
+  font-size:clamp(22px,3.6vw,34px);
+  font-weight:800;
+  color:#ffffff;
+  line-height:1.35;
+}
+.intro-credit{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(210px,1fr));
+  gap:14px;
+  width:min(680px,100%);
+}
+.intro-credit > div{
+  background:rgba(7,46,38,.78);
+  border:1px solid var(--border-gold);
+  border-radius:16px;
+  padding:11px 18px;
+}
+.intro-credit small{
+  display:block;
+  font-size:12.5px;
+  color:var(--gold);
+  margin-bottom:2px;
+}
+.intro-credit strong{
+  font-size:18px;
+  font-weight:800;
+  color:#fffdf6;
+}
+.page-links{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
+  padding:4px 4px 0;
+}
+.page-links .back{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  font-size:15px;
+  font-weight:700;
+  color:#eaf6f0;
+  padding:7px 14px;
+  border-radius:999px;
+  background:rgba(7,42,35,.55);
+  border:1px solid rgba(217,189,115,.26);
+  transition:background .2s,border-color .2s;
+}
+.page-links .back:hover{background:rgba(217,189,115,.16);border-color:var(--gold)}
+.page-links .back svg{width:17px;height:17px}
+
+/* Opening Tribute Banner */
+.tribute-opening{
+  position:relative;
+  border-radius:22px;
+  overflow:hidden;
+  border:1.5px solid var(--border-gold);
+  box-shadow:0 18px 44px rgba(0,0,0,.38);
+  aspect-ratio:16/9;
+  background:#062a23;
+}
+.tribute-opening img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.tribute-opening::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg, rgba(6,40,33,.18) 0%, rgba(6,40,33,.72) 100%);
+}
+.tribute-overlay{
+  position:absolute;
+  inset:0;
+  z-index:2;
+  padding:clamp(18px,4vw,36px);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.tribute-top-badges{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.tribute-pill{
+  background:rgba(7,42,35,.78);
+  border:1px solid var(--border-gold);
+  color:var(--gold-light);
+  padding:5px 15px;
+  border-radius:999px;
+  font-size:14px;
+  font-weight:800;
+}
+.tribute-caption{
+  max-width:460px;
+}
+.tribute-caption h3{
+  font-family:'Amiri',serif;
+  font-size:clamp(26px,4.2vw,44px);
+  line-height:1.25;
+  color:#fff;
+  text-shadow:0 6px 20px rgba(0,0,0,.55);
+}
+.tribute-caption h3 span{color:#6ee2a7;display:block}
+.tribute-voice-btn{
+  margin-top:14px;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:linear-gradient(125deg,#f8e4a8,#d7ae5b);
+  color:#073128;
+  border:none;
+  border-radius:999px;
+  padding:9px 20px;
+  font-size:14.5px;
+  font-weight:800;
+  cursor:pointer;
+  box-shadow:0 8px 20px rgba(0,0,0,.32);
+}
+
+/* 3 Circular Heritage Icons */
+.section-icons{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:18px;
+  margin:2px 0;
+}
+.section-icons span{
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  border:1.5px solid var(--border-gold);
+  background:rgba(7,46,38,.78);
+  color:var(--gold-light);
+  display:grid;
+  place-items:center;
+  box-shadow:0 8px 22px rgba(0,0,0,.28);
+}
+.section-icons svg{width:22px;height:22px}
+
+/* Frosted Mint-Ivory Cards */
+.frost-card{
+  background:var(--mint-card);
+  color:var(--ink);
+  border-radius:26px;
+  border:1.5px solid rgba(217,189,115,.62);
+  padding:34px 30px;
+  box-shadow:0 18px 44px rgba(0,0,0,.24);
+  position:relative;
+}
+.tribute-intro{
+  text-align:center;
+  padding-top:44px;
+}
+.tribute-icon{
+  position:absolute;
+  top:-26px;
+  left:50%;
+  transform:translateX(-50%);
+  width:56px;
+  height:56px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#0c5444,#07382e);
+  border:2px solid var(--gold);
+  color:var(--gold-light);
+  display:grid;
+  place-items:center;
+  box-shadow:0 10px 24px rgba(0,0,0,.28);
+}
+.tribute-icon svg{width:26px;height:26px}
+.eyebrow-dark{
+  display:inline-block;
+  font-size:14.5px;
+  font-weight:800;
+  color:#115d4b;
+  margin-bottom:6px;
+}
+.tribute-intro h1{
+  font-size:clamp(26px,4.2vw,40px);
+  font-weight:800;
+  color:#073b30;
+  margin-bottom:16px;
+}
+.tribute-intro p{
+  max-width:670px;
+  margin:0 auto;
+  font-size:18.5px;
+  line-height:2.05;
+  color:#204c41;
+}
+
+/* ===== Kingdom Map Mosaic Card ===== */
+.journey-feature{
+  display:grid;
+  grid-template-columns:1fr 1.15fr;
+  gap:28px;
+  align-items:center;
+}
+.journey-intro h2{
+  font-size:clamp(26px,3.6vw,36px);
+  font-weight:800;
+  color:#073b30;
+  line-height:1.3;
+  margin-bottom:12px;
+}
+.journey-intro p{
+  color:#255146;
+  font-size:17px;
+  margin-bottom:10px;
+}
+.map-invitation{
+  font-weight:800;
+  color:#0c4d3e!important;
+}
+.map-status{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-top:6px;
+  background:#d2e7dd;
+  border:1px solid #a9cfc0;
+  color:#083f33;
+  padding:7px 14px;
+  border-radius:999px;
+  font-size:14px;
+  font-weight:800;
+}
+.map-figure{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+}
+svg.reference-map{
+  width:100%;
+  max-width:460px;
+  height:auto;
+  filter:drop-shadow(0 12px 26px rgba(7,46,38,.22));
+}
+.photo-piece{
+  transition:opacity .2s,stroke .2s,filter .2s;
+}
+.photo-piece[role="button"]{cursor:pointer}
+.photo-piece[role="button"]:hover{
+  stroke:#fff4b8;
+  stroke-width:2.2;
+  filter:brightness(1.18);
+}
+.map-all-link{
+  font-weight:800;
+  font-size:16px;
+  color:#0a4d3e;
+  border-bottom:2px solid #0a4d3e;
+  padding-bottom:2px;
+}
+.map-all-link:hover{color:#8c6318;border-color:#8c6318}
+
+/* ===== 4 Narrative Tribute Articles ===== */
+.narrative-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
+}
+.narrative-card{
+  background:var(--mint-card);
+  color:var(--ink);
+  border-radius:24px;
+  border:1.5px solid rgba(217,189,115,.58);
+  padding:26px 24px;
+  box-shadow:0 14px 34px rgba(0,0,0,.2);
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.narrative-card.dua{
+  grid-column:1/-1;
+  background:linear-gradient(145deg,rgba(11,64,52,.94),rgba(7,43,36,.96));
+  color:#f6fbf8;
+  border:1.5px solid var(--gold);
+  text-align:center;
+  padding:32px 28px;
+}
+.narrative-card.dua h2{color:var(--gold-light)}
+.narrative-card.dua p{color:#ecf7f2;max-width:740px;margin:0 auto;font-size:19.5px;line-height:2.05}
+.narrative-badge{
+  width:42px;
+  height:42px;
+  border-radius:12px;
+  background:#0c4d3e;
+  color:var(--gold-light);
+  display:grid;
+  place-items:center;
+  font-size:20px;
+}
+.narrative-card.dua .narrative-badge{
+  margin:0 auto;
+  background:rgba(217,189,115,.16);
+  border:1px solid var(--gold);
+}
+.narrative-card h2{
+  font-size:23px;
+  font-weight:800;
+  color:#073b30;
+}
+.narrative-card p{
+  font-size:16.5px;
+  color:#234e43;
+  line-height:1.9;
+}
+
+/* ===== Dedication Medal & Contribution Form ===== */
+details#dedication{
+  border-radius:24px;
+  border:1.5px solid var(--gold);
+  background:rgba(7,45,37,.86);
+  overflow:hidden;
+  box-shadow:0 18px 42px rgba(0,0,0,.32);
+}
+details#dedication summary{
+  list-style:none;
+  cursor:pointer;
+  padding:24px 26px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+  background:linear-gradient(135deg,rgba(217,189,115,.16),rgba(10,58,47,.6));
+}
+details#dedication summary::-webkit-details-marker{display:none}
+.medal-head{
+  display:flex;
+  align-items:center;
+  gap:16px;
+}
+.medal-emblem{
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#f8e3a3,#cfa24a);
+  color:#08332a;
+  display:grid;
+  place-items:center;
+  font-size:28px;
+  flex-shrink:0;
+  box-shadow:0 8px 22px rgba(217,189,115,.35);
+}
+.medal-head h3{font-size:23px;color:var(--gold-light)}
+.medal-head p{font-size:15.5px;color:#e5f3ec}
+.medal-cta{
+  background:linear-gradient(125deg,#f8e4a8,#d7ae5b);
+  color:#073128;
+  padding:10px 22px;
+  border-radius:999px;
+  font-weight:800;
+  font-size:15.5px;
+}
+.form-body{
+  padding:26px;
+  background:var(--mint-card-solid);
+  color:var(--ink);
+}
+.kind-group{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:18px;
+}
+.kind-pill{
+  position:relative;
+  cursor:pointer;
+}
+.kind-pill input{position:absolute;opacity:0}
+.kind-pill span{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:9px 18px;
+  border-radius:999px;
+  border:1.5px solid #aac9bc;
+  background:#fff;
+  font-weight:700;
+  font-size:15px;
+  color:#0d4639;
+  transition:all .16s;
+}
+.kind-pill input:checked + span{
+  background:#0a4d3e;
+  border-color:#0a4d3e;
+  color:#fff8e6;
+}
+.form-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+.field{margin-bottom:14px}
+.field label{
+  display:block;
+  font-weight:800;
+  font-size:15px;
+  margin-bottom:6px;
+  color:#093d32;
+}
+.field input[type="text"],.field textarea,.field input[type="file"]{
+  width:100%;
+  padding:12px 15px;
+  border-radius:14px;
+  border:1.5px solid #b8d2c6;
+  background:#fff;
+  font-size:16px;
+  outline:none;
+}
+.field textarea{min-height:96px;resize:vertical}
+.field input:focus,.field textarea:focus{border-color:#0a5443;box-shadow:0 0 0 3px rgba(10,84,67,.12)}
+.card-live-preview{
+  margin:10px 0 16px;
+  background:linear-gradient(145deg,#083d32,#0e5445);
+  color:#fff8e6;
+  border:2px solid var(--gold);
+  border-radius:18px;
+  padding:22px;
+  text-align:center;
+}
+.card-live-preview small{color:var(--gold);display:block;margin-bottom:6px;font-weight:700}
+.card-live-preview p{font-family:'Amiri',serif;font-size:25px;color:#fff}
+.submit-row{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.btn-primary{
+  background:linear-gradient(135deg,#0a5242,#073b30);
+  color:#fff8e6;
+  border:1px solid var(--gold-soft);
+  border-radius:999px;
+  padding:12px 28px;
+  font-size:16.5px;
+  font-weight:800;
+  cursor:pointer;
+  transition:transform .15s,filter .15s;
+}
+.btn-primary:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.btn-gold{
+  background:linear-gradient(125deg,#f8e4a8,#d7ae5b);
+  color:#073128;
+  border:none;
+  border-radius:999px;
+  padding:12px 26px;
+  font-size:16px;
+  font-weight:800;
+  cursor:pointer;
+}
+.btn-gold:hover{filter:brightness(1.05)}
+.feedback-msg{font-weight:800;color:#0c5b3b;font-size:15.5px}
+
+/* Bottom Journey Action Bar */
+.journey-bottom{
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:16px;
+  padding-top:6px;
+}
+.journey-bottom p{
+  font-size:19px;
+  font-weight:700;
+  color:#fff8e6;
+}
+.journey-bottom-actions{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:12px;
+}
+.visit-pill{
+  font-size:14.5px;
+  color:var(--gold-light);
+  background:rgba(7,42,35,.72);
+  border:1px solid rgba(217,189,115,.35);
+  padding:5px 18px;
+  border-radius:999px;
+}
+
+/* ==================== VIEW 3: REPLIES ==================== */
+.replies-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.filter-pills{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.filter-btn{
+  border:1px solid var(--border-gold);
+  background:rgba(7,42,35,.68);
+  color:#eef7f3;
+  padding:6px 15px;
+  border-radius:999px;
+  font-size:14px;
+  font-weight:700;
+  cursor:pointer;
+}
+.filter-btn.active{background:var(--gold);color:#073128}
+.reply-list{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:16px;
+}
+.reply-card{
+  background:var(--mint-card);
+  color:var(--ink);
+  border-radius:20px;
+  border:1.5px solid rgba(217,189,115,.55);
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  box-shadow:0 12px 28px rgba(0,0,0,.18);
+}
+.reply-type{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  width:max-content;
+  background:#d2e7dd;
+  color:#083f33;
+  padding:4px 12px;
+  border-radius:999px;
+  font-size:13px;
+  font-weight:800;
+}
+.reply-type svg{width:15px;height:15px}
+.reply-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.reply-head strong{font-size:17px;color:#07372d}
+.reply-cert-btn{
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  border:1.5px solid var(--gold-soft);
+  background:#fff9e7;
+  color:#075344;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  flex-shrink:0;
+  transition:transform .15s;
+}
+.reply-cert-btn:hover{transform:scale(1.08)}
+.reply-card p{font-size:16px;color:#214d42;line-height:1.8}
+.reply-card img.reply-img{
+  border-radius:14px;
+  max-height:220px;
+  object-fit:cover;
+  border:1px solid #bfd6cb;
+}
+
+/* ==================== DIALOGS (MAP & CERTIFICATE) ==================== */
+dialog{
+  margin:auto;
+  border:none;
+  border-radius:24px;
+  padding:0;
+  background:transparent;
+  max-width:min(680px,94vw);
+  width:100%;
+  overflow:visible;
+}
+dialog::backdrop{
+  background:rgba(4,24,19,.78);
+  backdrop-filter:blur(6px);
+}
+.modal-card{
+  background:#f7fbf8;
+  color:var(--ink);
+  border-radius:24px;
+  border:2px solid var(--gold);
+  padding:28px;
+  box-shadow:0 26px 70px rgba(0,0,0,.5);
+}
+.cert-sheet{
+  background:
+    radial-gradient(circle at 50% 0%, rgba(217,189,115,.16), transparent 55%),
+    #fffdf6;
+  color:#08372e;
+  border-radius:22px;
+  border:6px double #c8a252;
+  padding:32px 28px;
+  text-align:center;
+  position:relative;
+}
+.cert-ministry{
+  font-size:13.5px;
+  font-weight:700;
+  color:#0c5a48;
+  margin-bottom:4px;
+}
+.cert-school{
+  font-size:21px;
+  font-weight:800;
+  color:#06362d;
+  margin-bottom:14px;
+}
+.cert-divider{
+  height:2px;
+  width:70%;
+  margin:0 auto 18px;
+  background:linear-gradient(90deg,transparent,#cfa554,transparent);
+}
+.cert-title{
+  font-family:'Amiri',serif;
+  font-size:38px;
+  color:#8f6319;
+  line-height:1.2;
+}
+.cert-sub{
+  font-size:15.5px;
+  color:#2b574c;
+  margin:6px 0 18px;
+}
+.cert-recipient{
+  display:inline-block;
+  min-width:240px;
+  padding:10px 28px;
+  border-radius:16px;
+  background:#faf2dd;
+  border:1.5px solid #d4ae5e;
+  font-family:'Amiri',serif;
+  font-size:34px;
+  font-weight:700;
+  color:#07362c;
+  margin:6px 0 16px;
+}
+.cert-body{
+  font-size:16.5px;
+  color:#1f4b40;
+  max-width:520px;
+  margin:0 auto 20px;
+  line-height:1.85;
+}
+.cert-sign{
+  display:flex;
+  align-items:center;
+  justify-content:space-around;
+  flex-wrap:wrap;
+  gap:16px;
+  padding-top:16px;
+  border-top:1px dashed #d7c391;
+}
+.cert-sign small{display:block;font-size:13px;color:#517067}
+.cert-sign strong{font-family:'Amiri',serif;font-size:24px;color:#06362d}
+.modal-actions{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:18px;
+}
+
+/* ===== Footer ===== */
+footer.site-footer{
+  text-align:center;
+  padding:24px 18px 72px;
+  color:#dcece5;
+  background:rgba(6,34,28,.85);
+  border-top:1px solid rgba(217,189,115,.26);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+}
+footer.site-footer span{color:var(--gold);font-size:18px}
+footer.site-footer p{font-weight:800;font-size:17px;color:#fff8e6}
+footer.site-footer small{font-size:13.5px;color:#c9dfd5}
+
+/* ===== Responsive ===== */
+@media (max-width:860px){
+  .journey-feature,.narrative-grid,.reply-list,.form-grid{grid-template-columns:1fr}
+  .intro-credit{grid-template-columns:1fr}
+  section.national-page{margin:12px 10px 36px;padding:20px 16px 28px}
+  .frost-card{padding:26px 18px}
+}
+@media (max-width:540px){
+  header.top{padding:10px 14px}
+  .brand span{font-size:14.5px}
+  header.top nav a{padding:6px 11px;font-size:13.5px}
+  .cover-credits i{display:none}
+  .media-controls{left:10px;bottom:10px}
+  .sound{padding:7px 12px;font-size:12.5px}
+}
+
+/* ===== Print Certificate Cleanly ===== */
+@page{size:A4 landscape;margin:10mm}
+@media print{
+  body *{visibility:hidden}
+  #result,#result *{visibility:visible}
+  #result{position:fixed;inset:0;max-width:100%;width:100%;margin:0}
+  #result .modal-card{border:none;box-shadow:none;padding:0;background:#fff}
+  #result .modal-actions{display:none!important}
+}
+</style>
+</head>
+<body>
+
+<audio id="anthem" src="assets/intro-voice.mp3" preload="metadata"></audio>
+
+<!-- Royal Curtains -->
+<div id="curtains" hidden aria-hidden="true">
+  <div class="leaf"></div>
+  <div class="leaf"></div>
+</div>
+
+<!-- Top Header -->
+<header class="top">
+  <a class="brand" href="#start">
+    <span class="brand-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2c3 2 6 3 9 3v6c0 6-4 9-9 11-5-2-9-5-9-11V5c3 0 6-1 9-3Z"></path>
+        <path d="m8 12 3 3 5-6"></path>
+      </svg>
+    </span>
+    <span>
+      مبادرة وطنية لجنودنا البواسل
+      <small>مبادرة وطنية تفاعلية</small>
+    </span>
+  </a>
+
+  <nav aria-label="التنقل">
+    <a href="#journey" data-nav="journey">المبادرة</a>
+    <a href="#replies" data-nav="replies" class="pill">المشاركات <span aria-hidden="true">←</span></a>
+  </nav>
+</header>
+
+<!-- Floating Bottom-Left Controls -->
+<div class="media-controls">
+  <button id="sound" class="sound" type="button" aria-pressed="false">♫ تشغيل الصوت</button>
+  <button id="motion" class="sound light" type="button" aria-pressed="true">إيقاف حركة الخلفية</button>
+</div>
+
+<!-- Background Atmospheric Stage -->
+<div class="bg-stage" aria-hidden="true">
+  <div class="bg-photo"></div>
+  <div class="bg-wash"></div>
+</div>
+
+<main class="site-pages">
+
+  <!-- ==================== VIEW 1: START ==================== -->
+  <section class="welcome" id="start" aria-labelledby="hero-title">
+    <div class="reference-cover">
+      <div class="cover-tag">🇸🇦 المملكة العربية السعودية • وزارة التعليم • تعليم جازان</div>
+      <h1 id="hero-title">
+        يا مال العز نردّدها
+        <span>وجنودنا تجسّدها</span>
+      </h1>
+      <p>شكرًا لمن يقف على الجبهات حاميًا لهذه البلاد، ويسهر لننعم بالأمن والعز والأمان.</p>
+    </div>
+
+    <div class="entry-controls">
+      <div class="cover-school">متوسطة وثانوية الحقو والتربية الفكرية بمنطقة جازان</div>
+      <div class="cover-credits">
+        <span>
+          <small>إدارة التعليم</small>
+          <strong>تعليم جازان</strong>
+        </span>
+        <i aria-hidden="true"></i>
+        <span>
+          <small>مديرة المدرسة</small>
+          <strong>عيده شيبان</strong>
+        </span>
+      </div>
+      <button id="direct-entry" type="button">بدء الرحلة مباشرة ←</button>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 2: JOURNEY ==================== -->
+  <section id="journey" class="national-page" hidden>
+    <div class="page-identity">
+      <div class="school-block">
+        <span class="seal" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 21V4m0 1c5-4 9 4 15 0v10c-6 4-10-4-15 0"></path>
+          </svg>
+        </span>
+        <div>
+          <small>مبادرة «يا مال العز»</small>
+          <h2>متوسطة وثانوية الحقو والتربية الفكرية بمنطقة جازان</h2>
+        </div>
+      </div>
+
+      <div class="intro-credit">
+        <div>
+          <small>إدارة التعليم</small>
+          <strong>تعليم جازان</strong>
+        </div>
+        <div>
+          <small>مديرة المدرسة</small>
+          <strong>عيده شيبان</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-links">
+      <a class="back" href="#start">→ العودة إلى البداية</a>
+      <a class="back" href="#replies">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 5h18v14H3z"></path><path d="m3 6 9 7 9-7"></path>
+        </svg>
+        صفحة الردود ←
+      </a>
+    </div>
+
+    <!-- Tribute Showcase Banner -->
+    <div class="tribute-opening">
+      <img src="assets/tribute-banner.jpg" alt="تحية لجنود الوطن البواسل" />
+      <div class="tribute-overlay">
+        <div class="tribute-top-badges">
+          <span class="tribute-pill">✦ يا مال العز</span>
+          <span class="tribute-pill">تعليم جازان 🇸🇦</span>
+        </div>
+        <div class="tribute-caption">
+          <h3>تحت بيرق العزّ<span>تعيش أرض السعودية</span></h3>
+          <button class="tribute-voice-btn" type="button" id="bannerVoiceBtn">🔊 استمعي للتحية الصوتية</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 Icons -->
+    <div class="section-icons" aria-hidden="true">
+      <span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 21V4m0 1c5-4 9 4 15 0v10c-6 4-10-4-15 0"></path>
+        </svg>
+      </span>
+      <span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2c3 2 6 3 9 3v6c0 6-4 9-9 11-5-2-9-5-9-11V5c3 0 6-1 9-3Z"></path>
+          <path d="m8 12 3 3 5-6"></path>
+        </svg>
+      </span>
+      <span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 3h4l3 6m3-6h-4l-3 6"></path>
+          <circle cx="12" cy="15" r="6"></circle>
+          <path d="m12 11.8 1 2 2.2.3-1.6 1.5.4 2.2-2-1.1-2 1.1.4-2.2-1.6-1.5 2.2-.3Z"></path>
+        </svg>
+      </span>
+    </div>
+
+    <!-- Intro Frost Card -->
+    <article class="frost-card tribute-intro">
+      <span class="tribute-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 3h4l3 6m3-6h-4l-3 6"></path>
+          <circle cx="12" cy="15" r="6"></circle>
+          <path d="m12 11.8 1 2 2.2.3-1.6 1.5.4 2.2-2-1.1-2 1.1.4-2.2-1.6-1.5 2.2-.3Z"></path>
+        </svg>
+      </span>
+      <span class="eyebrow-dark">بداية الرحلة</span>
+      <h1>يا مال العز نرددها… وجنودنا تجسدها</h1>
+      <p>
+        هنا وطنٌ نعشقه، وأرضٌ نفخر بها، ورايةٌ تخفق بالعزّ في السماء.<br />
+        هنا رجالٌ جعلوا أمن الوطن عهدًا، وحملوا في قلوبهم شرف الانتماء.<br />
+        لهم منّا فخرٌ لا ينتهي، ودعاءٌ لا يغيب، ورسائلُ تليق بعظيم عطائهم.
+      </p>
+    </article>
+
+    <!-- 3 Icons Divider -->
+    <div class="section-icons" aria-hidden="true">
+      <span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2c3 2 6 3 9 3v6c0 6-4 9-9 11-5-2-9-5-9-11V5c3 0 6-1 9-3Z"></path>
+          <path d="m8 12 3 3 5-6"></path>
+        </svg>
+      </span>
+      <span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 21V4m0 1c5-4 9 4 15 0v10c-6 4-10-4-15 0"></path>
+        </svg>
+      </span>
+      <span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 3h4l3 6m3-6h-4l-3 6"></path>
+          <circle cx="12" cy="15" r="6"></circle>
+          <path d="m12 11.8 1 2 2.2.3-1.6 1.5.4 2.2-2-1.1-2 1.1.4-2.2-1.6-1.5 2.2-.3Z"></path>
+        </svg>
+      </span>
+    </div>
+
+    <!-- Interactive Kingdom Map Mosaic Card -->
+    <div class="frost-card journey-feature">
+      <div class="journey-intro">
+        <span class="eyebrow-dark">خريطة العز والوفاء</span>
+        <h2>من كل قلبٍ محب… رسالة وفاء</h2>
+        <p>هنا تجتمع كلماتنا ودعواتنا لجنود الوطن من طالبات ومنسوبات متوسطة وثانوية الحقو والتربية الفكرية. أضيفوا مشاركاتكم، ولتضيء خريطتنا بنور الوفاء والفخر 🇸🇦</p>
+        <p class="map-invitation">اضغطي على المربع المضيء لقراءة المشاركة.</p>
+        <div class="map-status" id="map-status">جارٍ تحميل خريطة الوفاء…</div>
+      </div>
+
+      <div class="map-figure">
+        <svg id="kingdom-map" class="reference-map" viewBox="0 0 510 420" aria-label="خريطة المملكة العربية السعودية التفاعلية للعطاء والوفاء">
+          <defs>
+            <clipPath id="country">
+              <path id="map-edge" d="M39.8,92.5 L63.2,96.2 L72.3,89.1 L77.3,80.8 L93.3,77.6 L96.8,69.9 L103.7,66.0 L82.8,43.0 L124.9,31.5 L128.9,28.0 L154.2,34.2 L185.5,50.3 L244.7,96.6 L283.8,98.4 L302.5,100.6 L307.8,111.6 L322.6,111.0 L330.8,130.8 L341.2,136.1 L344.8,144.2 L359.1,153.8 L360.4,163.3 L358.3,171.0 L360.9,178.7 L367.0,185.2 L369.8,192.7 L372.9,198.3 L379.3,202.9 L385.1,201.3 L389.1,210.1 L389.9,215.4 L397.9,238.7 L461.1,250.3 L465.3,245.4 L475.0,261.7 L461.0,307.7 L397.9,330.7 L337.3,339.5 L317.7,349.9 L302.7,374.0 L292.9,377.9 L287.6,370.2 L279.6,371.3 L259.2,369.0 L255.4,366.7 L231.1,367.3 L225.4,369.3 L216.8,363.4 L211.3,374.7 L213.4,384.4 L204.2,391.7 L201.5,381.9 L195.1,375.0 L193.5,365.8 L182.6,357.5 L171.4,338.3 L165.5,319.5 L151.0,303.7 L141.6,299.9 L127.7,278.0 L125.3,262.0 L126.2,248.4 L114.1,222.9 L104.3,213.9 L92.9,209.1 L86.0,196.0 L87.2,190.8 L81.3,178.8 L75.2,173.7 L67.0,156.6 L54.2,138.0 L43.5,122.2 L33.0,122.4 L36.3,109.7 L37.2,101.7 L39.8,92.5 Z"></path>
+            </clipPath>
+            <pattern id="giving-photo" patternUnits="userSpaceOnUse" width="510" height="420">
+              <image href="assets/tribute-banner.jpg" width="510" height="420" preserveAspectRatio="xMidYMid slice" opacity=".88"></image>
+            </pattern>
+          </defs>
+          <g clip-path="url(#country)">
+            <rect width="510" height="420" fill="#1e4c3d"></rect>
+            <image href="assets/tribute-banner.jpg" width="510" height="420" preserveAspectRatio="xMidYMid slice" opacity=".12"></image>
+            <g id="map-tiles"></g>
+          </g>
+          <use href="#map-edge" fill="none" stroke="#184739" stroke-width="4" stroke-linejoin="round"></use>
+          <use href="#map-edge" fill="none" stroke="#d9bd73" stroke-width="1.5" stroke-linejoin="round" opacity=".85"></use>
+        </svg>
+        <a class="map-all-link" href="#replies">عرض جميع المشاركات</a>
+      </div>
+    </div>
+
+    <!-- 4 Narrative Tribute Cards -->
+    <div class="narrative-grid">
+      <article class="narrative-card">
+        <div class="narrative-badge">🛡️</div>
+        <h2>حُماة الأرض… وعزّ الوطن</h2>
+        <p>يقف جنودنا البواسل على ثغور الوطن بشجاعةٍ وثبات، يكتبون بعطائهم أروع صفحات الفخر والبطولة، ويحرسون راية التوحيد لتبقى شامخةً خفّاقةً في العلياء.</p>
+      </article>
+
+      <article class="narrative-card">
+        <div class="narrative-badge">🌟</div>
+        <h2>عيونٌ تسهر… لننعم بالأمان</h2>
+        <p>بينما نفتح دفاترنا كلّ صباحٍ في مدارسنا مطمئنين، هناك عيونٌ ساهرةٌ تحرس حدودنا بصدقٍ وإخلاص. وراء كلّ صباحٍ مطمئن رجالٌ يستحقون منّا أن نقول لهم: شكرًا من أعماق القلب.</p>
+      </article>
+
+      <article class="narrative-card" style="grid-column:1/-1">
+        <div class="narrative-badge">💚</div>
+        <h2>للوطن رجال… ولهم منّا وفاء</h2>
+        <p>ليس الوفاء كلماتٍ تُقال فحسب، بل شعورٌ نحمله لكلّ من بذل من راحته لحماية وطنه وأهله. إلى جنودنا: إن غبتم عن أعيننا، فأنتم حاضرون في دعائنا، وإن باعدت بيننا المسافات، فمكانتكم راسخةٌ في قلوبنا.</p>
+      </article>
+
+      <article class="narrative-card dua">
+        <div class="narrative-badge">🤲</div>
+        <h2>دعاء لجنودنا البواسل</h2>
+        <p>اللهم احفظ جنودنا البواسل بعينك التي لا تنام، وسدّد خطاهم، وثبّت أقدامهم، واكتب لهم النصر والتوفيق. اللهم كن لهم عونًا وحافظًا، وردّهم إلى أهلهم سالمين غانمين، وأدم على وطننا الأمن والعزّ والأمان. آمين.</p>
+      </article>
+    </div>
+
+    <!-- Dedication Medal + Participation Form -->
+    <details id="dedication">
+      <summary>
+        <div class="medal-head">
+          <div class="medal-emblem">🏅</div>
+          <div>
+            <h3>وسام الوفاء — إلى حماة الوطن</h3>
+            <p>تقديرًا لمن يسهرون على أمننا، نهديهم من قلوبنا دعوةً وشكرًا وتضيء بها خريطة الوفاء.</p>
+          </div>
+        </div>
+        <span class="medal-cta">اضغطي على الوسام ＋</span>
+      </summary>
+
+      <div class="form-body">
+        <form id="contribute">
+          <div class="kind-group" role="radiogroup" aria-label="نوع المشاركة">
+            <label class="kind-pill"><input type="radio" name="kind" value="message" checked /><span>✉️ رسالة شكر</span></label>
+            <label class="kind-pill"><input type="radio" name="kind" value="card" /><span>💛 بطاقة إهداء</span></label>
+            <label class="kind-pill"><input type="radio" name="kind" value="drawing" /><span>🎨 رسمة</span></label>
+            <label class="kind-pill"><input type="radio" name="kind" value="photo" /><span>🖼️ صورة</span></label>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="part-name">اسم المشاركة *</label>
+              <input id="part-name" name="name" type="text" required maxlength="50" placeholder="اكتبي اسمكِ هنا" />
+            </div>
+            <div class="field">
+              <label for="part-role">الصف أو الصفة (اختياري)</label>
+              <input id="part-role" name="role" type="text" maxlength="45" placeholder="مثال: طالبة بالصف الثاني متوسط" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="message" id="message-label">رسالتكم لجنود الوطن *</label>
+            <textarea id="message" name="message" required maxlength="240" placeholder="اكتبي كلمة شكر أو دعوة صادقة لجنودنا البواسل…"></textarea>
+          </div>
+
+          <div class="card-live-preview" id="card-preview" hidden>
+            <small>✦ معاينة بطاقة الإهداء — متوسطة وثانوية الحقو والتربية الفكرية ✦</small>
+            <p id="card-copy">رسالة شكر من القلب لجنود الوطن</p>
+          </div>
+
+          <div class="field" id="upload-wrap" hidden>
+            <label for="media" id="media-label">أرفقي الصورة (اختياري)</label>
+            <input id="media" name="media" type="file" accept="image/jpeg,image/png,image/webp,image/gif" />
+          </div>
+
+          <div class="submit-row">
+            <button id="submit" class="btn-primary" type="submit">إرسال المشاركة وإضاءة الخريطة ✦</button>
+            <span class="feedback-msg" id="feedback"></span>
+          </div>
+        </form>
+      </div>
+    </details>
+
+    <!-- Bottom CTA & Visit Counter -->
+    <div class="journey-bottom">
+      <p>سيبقى الوطن عزيزًا برجاله، وستبقى دعواتنا لجنودنا ممتدةً بامتداد هذا الوطن العظيم. 💚</p>
+      <div class="journey-bottom-actions">
+        <button class="btn-gold" type="button" id="open-certificate">🏅 عرض الشهادة</button>
+        <a class="btn-primary" href="#replies">الانتقال إلى صفحة الردود ←</a>
+      </div>
+      <div class="visit-pill">عدد الزيارات · <strong id="visit-total">٦١٢</strong></div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 3: REPLIES ==================== -->
+  <section id="replies" class="national-page" hidden>
+    <div class="page-identity">
+      <div class="school-block">
+        <span class="seal" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 5h18v14H3z"></path><path d="m3 6 9 7 9-7"></path>
+          </svg>
+        </span>
+        <div>
+          <small>صفحة الردود والمشاركات — مبادرة «يا مال العز»</small>
+          <h2>متوسطة وثانوية الحقو والتربية الفكرية • تعليم جازان</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-links">
+      <a class="back" href="#journey">→ العودة إلى المبادرة</a>
+      <a class="back" href="#participate">＋ أضيفي مشاركتكِ الآن</a>
+    </div>
+
+    <div class="replies-bar">
+      <strong id="reply-count" style="color:var(--gold-light);font-size:17px"></strong>
+      <div class="filter-pills" id="filterPills">
+        <button class="filter-btn active" type="button" data-filter="all">الكل</button>
+        <button class="filter-btn" type="button" data-filter="message">✉️ رسائل</button>
+        <button class="filter-btn" type="button" data-filter="card">💛 بطاقات</button>
+        <button class="filter-btn" type="button" data-filter="media">🎨 صور ورسومات</button>
+      </div>
+    </div>
+
+    <div class="reply-list" id="reply-list"></div>
+  </section>
+
+</main>
+
+<!-- Map Tile Modal -->
+<dialog id="map-dialog">
+  <div class="modal-card">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
+      <div>
+        <strong id="map-name" style="font-size:21px;color:#073b30"></strong>
+        <div id="map-role" style="font-size:14px;color:#3d655a;font-weight:700"></div>
+      </div>
+      <span class="reply-type" id="map-kind"></span>
+    </div>
+    <p id="map-message" style="font-size:18px;color:#174338;line-height:1.9;background:#e8f3ee;padding:16px 18px;border-radius:16px"></p>
+    <div id="map-media" style="margin-top:14px"></div>
+    <div class="modal-actions">
+      <button class="btn-gold" type="button" id="map-cert-btn">🏅 عرض شهادة المشاركة</button>
+      <button class="btn-primary" type="button" id="map-close">إغلاق</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Certificate Modal -->
+<dialog id="result">
+  <div class="modal-card">
+    <div class="cert-sheet">
+      <div class="cert-ministry">المملكة العربية السعودية • وزارة التعليم • تعليم جازان</div>
+      <div class="cert-school">متوسطة وثانوية الحقو والتربية الفكرية</div>
+      <div class="cert-divider"></div>
+      <div class="cert-title">شهادة شكر وتقدير</div>
+      <div class="cert-sub">مبادرة «يا مال العز» الوطنية لجنودنا البواسل</div>
+      <p style="font-weight:700;color:#285449">تتقدّم إدارة المدرسة بخالص الشكر والتقدير إلى</p>
+      <div class="cert-recipient" id="cert-name">المشاركة المتميزة</div>
+      <p id="certificate-note" style="font-size:14px;color:#8f6319;font-weight:700;margin-bottom:10px"></p>
+      <p class="cert-body">
+        لمشاركتها الفاعلة في إضاءة «خريطة العز والوفاء» وتوجيه رسائل الشكر والدعاء لجنود الوطن البواسل.
+        سائلين الله أن يحفظ بلادنا وقيادتنا وجنودنا الأبطال.
+      </p>
+      <div class="cert-sign">
+        <div>
+          <small>إدارة التعليم</small>
+          <strong>تعليم جازان</strong>
+        </div>
+        <div>
+          <small>مديرة المدرسة</small>
+          <strong>أ. عيده شيبان</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn-gold" type="button" id="print">🖨️ طباعة / حفظ الشهادة PDF</button>
+      <button class="btn-primary" type="button" id="close-certificate">إغلاق</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <span>✦</span>
+  <p>حفظ الله وطننا وقيادتنا وجنودنا البواسل</p>
+  <small>مبادرة «يا مال العز» · متوسطة وثانوية الحقو والتربية الفكرية · تعليم جازان · مديرة المدرسة: عيده شيبان</small>
+</footer>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const arabic = new Intl.NumberFormat("ar-SA");
+const STORE_KEY = "yamal_alhaqw_national_replies_v1";
+const VISIT_KEY = "yamal_alhaqw_national_visits_v1";
+
+const KINDS = {
+  message: "رسالة شكر",
+  card: "بطاقة إهداء",
+  drawing: "رسمة",
+  photo: "صورة"
+};
+
+const REPLY_ICONS = {
+  message: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3z"/><path d="m3 6 9 7 9-7"/></svg>',
+  card: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M12 15s-5-2.8-3-5a2 2 0 0 1 3 0 2 2 0 0 1 3 0c2 2.2-3 5-3 5Z"/></svg>',
+  drawing: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 15 11-11 5 5L9 20l-6 1 1-6Zm9-9 5 5"/></svg>',
+  photo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9" r="1.5"/><path d="m3 17 5-4 3 2 5-5 5 6"/></svg>'
+};
+
+/* Initial Seed Participations from متوسطة وثانوية الحقو والتربية الفكرية */
+const SEED_ITEMS = [
+  { id: "s1", kind: "message", name: "أ. عيده شيبان", role: "مديرة المدرسة", message: "إلى جنودنا البواسل على ثغور الوطن، نفخر بكم وبعطائكم العظيم. أنتم درع الوطن وحصنه المنيع، حفظكم الله وردّكم سالمين غانمين." },
+  { id: "s2", kind: "card", name: "منسوبات متوسطة وثانوية الحقو والتربية الفكرية", role: "إدارة ومعلمات المدرسة", message: "يا مال العز نرددها بكل فخر، وجنودنا الأبطال يجسدونها كل يوم على أرض الميدان. دُمتُم عزًّا وفخرًا لهذا الوطن الغالي." },
+  { id: "s3", kind: "message", name: "طالبات الصف الثالث ثانوي", role: "متوسطة وثانوية الحقو", message: "في كل صباح نفتح كتبنا بأمان نرفع أكفّ الدعاء لكم. اللهم احفظ جنودنا وسدّد رميهم وانصرهم." },
+  { id: "s4", kind: "card", name: "طالبات برنامج التربية الفكرية", role: "التربية الفكرية بالحقو", message: "شكرًا يا أبطالنا لأنكم تحمون بلادنا ومدرستنا. نحبكم كثيرًا وندعو الله أن يحفظكم دائمًا 🇸🇦💚" },
+  { id: "s5", kind: "message", name: "طالبات الصف الثاني متوسط", role: "متوسطة وثانوية الحقو", message: "أنتم فخرنا وسندنا، وبفضلكم ننعم بالأمن والطمأنينة في كل شبر من مملكتنا الحبيبة." },
+  { id: "s6", kind: "card", name: "طالبات الصف الأول ثانوي", role: "متوسطة وثانوية الحقو", message: "من الحقو وجازان العز نرسل لكم باقات الشكر والامتنان ودعوات لا تنقطع في كل صلاة." },
+  { id: "s7", kind: "message", name: "طالبات الصف الأول متوسط", role: "متوسطة وثانوية الحقو", message: "اللهم كن لجنودنا البواسل عونًا وحافظًا، وثبّت أقدامهم، وأعدهم إلى أهاليهم سالمين منصورين." },
+  { id: "s8", kind: "card", name: "طالبات الصف الثالث متوسط", role: "متوسطة وثانوية الحقو", message: "نعاهدكم أن نردّ جميلكم باجتهادنا في العلم وخدمة وطننا الغالي المملكة العربية السعودية." },
+  { id: "s9", kind: "message", name: "لجنة الشراكة المجتمعية", role: "تعليم جازان", message: "كل كلمات الشكر تقف عاجزة أمام تضحياتكم العظيمة. أنتم تاج على رؤوسنا وفخر للأجيال." },
+  { id: "s10", kind: "card", name: "أمهات وطالبات الحقو", role: "شراكة الأسرة والمدرسة", message: "بارك الله في جهودكم وحماكم من كل سوء، ودام عزّك يا وطن العزّ والشموخ." }
+];
+
+function loadItems() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+    if (Array.isArray(saved) && saved.length) return saved;
+  } catch (e) {}
+  return SEED_ITEMS.slice();
+}
+function saveItems(items) {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(items)); } catch (e) {}
+}
+let contributions = loadItems();
+
+/* ===== Visit Counter ===== */
+(function initVisits() {
+  let count = 612;
+  try {
+    const prev = parseInt(localStorage.getItem(VISIT_KEY) || "611", 10);
+    count = (isNaN(prev) ? 611 : prev) + 1;
+    localStorage.setItem(VISIT_KEY, String(count));
+  } catch (e) {}
+  $("visit-total").textContent = arabic.format(count);
+})();
+
+/* ===== Kingdom Map Mosaic Grid (exact 30x30 tiles inside Saudi silhouette) ===== */
+const MAP_COORDS = [
+  [120,60],[150,60],[180,60],[120,90],[150,90],[180,90],[210,90],[240,90],
+  [90,120],[120,120],[150,120],[180,120],[210,120],[240,120],[270,120],[300,120],
+  [90,150],[120,150],[150,150],[180,150],[210,150],[240,150],[270,150],[300,150],[330,150],
+  [90,180],[120,180],[150,180],[180,180],[210,180],[240,180],[270,180],[300,180],[330,180],
+  [120,210],[150,210],[180,210],[210,210],[240,210],[270,210],[300,210],[330,210],[360,210],
+  [120,240],[150,240],[180,240],[210,240],[240,240],[270,240],[300,240],[330,240],[360,240],[390,240],
+  [150,270],[180,270],[210,270],[240,270],[270,270],[300,270],[330,270],[360,270],[390,270],[420,270],[450,270],
+  [180,300],[210,300],[240,300],[270,300],[300,300],[330,300],[360,300],[390,300],[420,300],
+  [180,330],[210,330],[240,330],[270,330],[300,330]
+];
+
+let activeMapItem = null;
+function renderKingdomMap() {
+  const g = $("map-tiles");
+  g.innerHTML = "";
+  const count = contributions.length;
+  $("map-status").textContent = arabic.format(count) + " مشاركة مضيئة • اضغطي مربعًا مضيئًا";
+
+  // Spread lit tiles visually across the Kingdom map (at least 38 tiles illuminated + more as users add)
+  const litSlots = Math.min(MAP_COORDS.length, Math.max(36, count * 3));
+  MAP_COORDS.forEach(([x, y], idx) => {
+    const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+    rect.setAttribute("class", "photo-piece");
+    rect.setAttribute("x", x);
+    rect.setAttribute("y", y);
+    rect.setAttribute("width", "30");
+    rect.setAttribute("height", "30");
+    rect.setAttribute("stroke", "rgba(217,189,115,0.34)");
+    rect.setAttribute("stroke-width", "1");
+
+    // Deterministic pleasant mosaic reveal pattern
+    const isLit = ((idx * 17 + 5) % MAP_COORDS.length) < litSlots;
+    if (isLit) {
+      const item = contributions[idx % count];
+      rect.setAttribute("fill", "url(#giving-photo)");
+      rect.setAttribute("role", "button");
+      rect.setAttribute("tabindex", "0");
+      rect.setAttribute("aria-label", "مشاركة " + item.name);
+      const openItem = () => {
+        activeMapItem = item;
+        $("map-name").textContent = item.name;
+        $("map-role").textContent = item.role || "متوسطة وثانوية الحقو والتربية الفكرية";
+        $("map-kind").innerHTML = (REPLY_ICONS[item.kind] || "") + (KINDS[item.kind] || "مشاركة");
+        $("map-message").textContent = item.message;
+        const mWrap = $("map-media");
+        mWrap.innerHTML = "";
+        if (item.imageData) {
+          const im = document.createElement("img");
+          im.src = item.imageData;
+          im.alt = "مرفق المشاركة";
+          im.style.cssText = "border-radius:14px;max-height:240px;margin:0 auto";
+          mWrap.appendChild(im);
+        }
+        $("map-dialog").showModal();
+      };
+      rect.addEventListener("click", openItem);
+      rect.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openItem(); }
+      });
+    } else {
+      rect.setAttribute("fill", "transparent");
+    }
+    g.appendChild(rect);
+  });
+}
+
+$("map-close").onclick = () => $("map-dialog").close();
+$("map-cert-btn").onclick = () => {
+  $("map-dialog").close();
+  if (activeMapItem) openCertificate(activeMapItem.name);
+};
+
+/* ===== Click Spark Effect (Saudi Map + Hearts) ===== */
+const reducedMotion = matchMedia("(prefers-reduced-motion:reduce)");
+let activeSpark = null;
+document.addEventListener("click", (ev) => {
+  if (!ev.detail) return;
+  if (activeSpark) activeSpark.remove();
+  const sp = document.createElement("div");
+  activeSpark = sp;
+  sp.className = "click-spark";
+  sp.setAttribute("aria-hidden", "true");
+  sp.style.left = Math.max(28, Math.min(window.innerWidth - 28, ev.clientX)) + "px";
+  sp.style.top = Math.max(54, ev.clientY) + "px";
+  sp.innerHTML = '<svg viewBox="0 0 510 420" focusable="false"><path fill="#1c7955" stroke="#fff18a" stroke-width="18" stroke-linejoin="round"/></svg><span>♥</span><span>♥</span>';
+  sp.querySelector("path").setAttribute("d", $("map-edge").getAttribute("d"));
+  document.body.appendChild(sp);
+  setTimeout(() => sp.remove(), reducedMotion.matches ? 320 : 880);
+}, { passive: true, capture: true });
+
+/* ===== Audio & Background Motion Controls ===== */
+const anthem = $("anthem");
+const soundBtn = $("sound");
+const motionBtn = $("motion");
+const bannerVoiceBtn = $("bannerVoiceBtn");
+
+function renderSoundUI() {
+  const playing = !anthem.paused;
+  soundBtn.textContent = playing ? "♪ إيقاف الصوت" : "♫ تشغيل الصوت";
+  soundBtn.setAttribute("aria-pressed", String(playing));
+  if (bannerVoiceBtn) {
+    bannerVoiceBtn.textContent = playing ? "⏹ إيقاف التحية الصوتية" : "🔊 استمعي للتحية الصوتية";
+  }
+}
+function toggleAudio() {
+  if (anthem.paused) {
+    anthem.currentTime = 0;
+    anthem.play().catch(() => {});
+  } else {
+    anthem.pause();
+  }
+}
+soundBtn.onclick = toggleAudio;
+if (bannerVoiceBtn) bannerVoiceBtn.onclick = toggleAudio;
+["play", "pause", "ended"].forEach((ev) => anthem.addEventListener(ev, renderSoundUI));
+renderSoundUI();
+
+motionBtn.onclick = () => {
+  const paused = document.body.classList.toggle("motion-paused");
+  motionBtn.textContent = paused ? "تشغيل الخلفية" : "إيقاف حركة الخلفية";
+  motionBtn.setAttribute("aria-pressed", String(!paused));
+};
+
+/* ===== Routing + Emerald Curtain Transition ===== */
+const VIEWS = ["start", "journey", "replies"];
+let currentView = "";
+
+function go(where) {
+  if (location.hash === "#" + where) showView();
+  else location.hash = where;
+}
+
+function showView() {
+  const raw = location.hash.slice(1);
+  const openDedication = raw === "participate";
+  const active = openDedication ? "journey" : (VIEWS.includes(raw) ? raw : "start");
+  const animateCurtain = currentView === "start" && active === "journey" && !reducedMotion.matches;
+  currentView = active;
+
+  VIEWS.forEach((id) => { $(id).hidden = id !== active; });
+  document.querySelectorAll("header.top nav a").forEach((a) => {
+    a.classList.toggle("active", a.dataset.nav === active);
+  });
+  window.scrollTo({ top: 0, behavior: "instant" });
+
+  if (animateCurtain) {
+    const curtains = $("curtains");
+    curtains.hidden = false;
+    const leaves = [...curtains.children].map((leaf, idx) =>
+      leaf.animate(
+        [{ transform: "translateX(0)" }, { transform: "translateX(" + (idx === 0 ? "-101%" : "101%") + ")" }],
+        { duration: 680, easing: "cubic-bezier(.55,.03,.22,1)", fill: "forwards" }
+      )
+    );
+    Promise.all(leaves.map((a) => a.finished)).then(() => {
+      curtains.hidden = true;
+      leaves.forEach((a) => a.cancel());
+    });
+  }
+
+  if (openDedication) {
+    $("dedication").open = true;
+    setTimeout(() => $("dedication").scrollIntoView({ behavior: "smooth", block: "start" }), 120);
+  }
+  if (active === "journey") renderKingdomMap();
+  if (active === "replies") renderReplies();
+}
+window.addEventListener("hashchange", showView);
+
+$("direct-entry").onclick = () => go("journey");
+
+// Mobile Swipe Entry on #start
+let firstTouch = null;
+$("start").addEventListener("touchstart", (e) => {
+  if (e.touches.length === 1) firstTouch = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+}, { passive: true });
+$("start").addEventListener("touchend", (e) => {
+  if (!firstTouch || !e.changedTouches.length) return;
+  const dx = e.changedTouches[0].clientX - firstTouch.x;
+  const dy = e.changedTouches[0].clientY - firstTouch.y;
+  firstTouch = null;
+  if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.4) go("journey");
+}, { passive: true });
+
+/* ===== Contribution Form (#contribute) ===== */
+const form = $("contribute");
+const msgInput = $("message");
+const mediaInput = $("media");
+
+function updateKindUI() {
+  const kind = form.elements.kind.value;
+  const needsImg = kind === "drawing" || kind === "photo";
+  $("upload-wrap").hidden = !needsImg;
+  $("card-preview").hidden = kind !== "card";
+  $("media-label").textContent = kind === "drawing" ? "أرفقي صورة الرسمة (اختياري)" : "أرفقي الصورة (اختياري)";
+}
+form.querySelectorAll('input[name="kind"]').forEach((r) => (r.onchange = updateKindUI));
+msgInput.oninput = () => {
+  $("card-copy").textContent = msgInput.value.trim() || "رسالة شكر من القلب لجنود الوطن";
+};
+updateKindUI();
+
+function readImageAsDataUrl(file) {
+  return new Promise((resolve) => {
+    if (!file) return resolve(null);
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => resolve(null);
+    reader.readAsDataURL(file);
+  });
+}
+
+let lastIssuedName = "";
+form.onsubmit = async (e) => {
+  e.preventDefault();
+  const name = $("part-name").value.trim();
+  const role = $("part-role").value.trim();
+  const message = msgInput.value.trim();
+  const kind = form.elements.kind.value;
+  if (!name || !message) {
+    $("feedback").textContent = "يرجى كتابة الاسم ورسالة الشكر أولًا.";
+    return;
+  }
+
+  let imageData = null;
+  if (mediaInput.files && mediaInput.files[0]) {
+    if (mediaInput.files[0].size > 3 * 1024 * 1024) {
+      $("feedback").textContent = "حجم الصورة كبير، يرجى اختيار صورة أقل من ٣ ميغابايت.";
+      return;
+    }
+    imageData = await readImageAsDataUrl(mediaInput.files[0]);
+  }
+
+  const newItem = {
+    id: "u-" + Date.now(),
+    kind,
+    name,
+    role: role || "متوسطة وثانوية الحقو والتربية الفكرية",
+    message,
+    imageData
+  };
+  contributions.unshift(newItem);
+  saveItems(contributions);
+  renderKingdomMap();
+  renderReplies();
+
+  $("feedback").textContent = "✨ وصلت مشاركتكِ وأضاءت خريطة الوفاء!";
+  lastIssuedName = name;
+  form.reset();
+  updateKindUI();
+  msgInput.oninput();
+  openCertificate(name);
+};
+
+/* ===== Certificate Dialog ===== */
+function openCertificate(customName) {
+  const chosen = customName || lastIssuedName;
+  $("cert-name").textContent = chosen || "المشاركة المتميزة";
+  $("certificate-note").textContent = chosen
+    ? ""
+    : "تظهر الشهادة باسمكِ فور إرسال مشاركتكِ من قسم «وسام الوفاء».";
+  if (!$("result").open) $("result").showModal();
+}
+$("open-certificate").onclick = () => openCertificate(lastIssuedName);
+$("close-certificate").onclick = () => $("result").close();
+$("print").onclick = () => window.print();
+
+/* ===== Replies View & Filtering ===== */
+let currentFilter = "all";
+function renderReplies() {
+  const listEl = $("reply-list");
+  listEl.innerHTML = "";
+  const filtered = contributions.filter((item) => {
+    if (currentFilter === "all") return true;
+    if (currentFilter === "media") return item.kind === "drawing" || item.kind === "photo";
+    return item.kind === currentFilter;
+  });
+
+  $("reply-count").textContent = arabic.format(contributions.length) + " مشاركة أضاءت خريطة العز والوفاء";
+
+  if (!filtered.length) {
+    listEl.innerHTML = '<div class="frost-card" style="grid-column:1/-1;text-align:center">لا توجد مشاركات في هذا القسم بعد — كوني أول من يشارك!</div>';
+    return;
+  }
+
+  filtered.forEach((item) => {
+    const art = document.createElement("article");
+    art.className = "reply-card";
+
+    const badge = document.createElement("span");
+    badge.className = "reply-type";
+    badge.innerHTML = (REPLY_ICONS[item.kind] || "") + (KINDS[item.kind] || "مشاركة");
+
+    const head = document.createElement("div");
+    head.className = "reply-head";
+    const strong = document.createElement("strong");
+    strong.textContent = item.role ? item.name + " · " + item.role : item.name;
+
+    const certBtn = document.createElement("button");
+    certBtn.type = "button";
+    certBtn.className = "reply-cert-btn";
+    certBtn.title = "عرض شهادة " + item.name;
+    certBtn.setAttribute("aria-label", "عرض شهادة " + item.name);
+    certBtn.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5z"/><path d="M15 3v4h4M8 10h8M8 13h8M8 16h4"/><circle cx="16" cy="17" r="2.3"/><path d="m14.7 19-0.4 2 1.7-.8 1.7.8-.4-2"/></svg>';
+    certBtn.onclick = () => openCertificate(item.name);
+
+    head.append(strong, certBtn);
+
+    const p = document.createElement("p");
+    p.textContent = item.message;
+
+    art.append(badge, head, p);
+
+    if (item.imageData) {
+      const im = document.createElement("img");
+      im.className = "reply-img";
+      im.src = item.imageData;
+      im.alt = "مرفق من " + item.name;
+      art.appendChild(im);
+    }
+
+    listEl.appendChild(art);
+  });
+}
+
+$("filterPills").querySelectorAll(".filter-btn").forEach((btn) => {
+  btn.onclick = () => {
+    $("filterPills").querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentFilter = btn.dataset.filter;
+    renderReplies();
+  };
+});
+
+// Boot
+renderKingdomMap();
+renderReplies();
+showView();
+</script>
+</body>
+</html>
