@@ -1,24 +1,24 @@
-/* Static GitHub Pages API adapter for متوسطة وثانوية الحقو والتربية الفكرية */
+/* Live Supabase Cloud API adapter for متوسطة وثانوية الحقو والتربية الفكرية */
 (function(){
-  const STORE_KEY = 'alhaqw_yamal_contributions_v2';
-  const VISIT_KEY = 'alhaqw_yamal_visits_v2';
-  const MEDIA_MAP = {};
+  const SUPA_URL = 'https://oalpbsulaegmevjgfzjb.supabase.co';
+  const SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9hbHBic3VsYWVnbWV2amdmempiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwOTc1NzcsImV4cCI6MjExMjY3MzU3N30.AUUVT7NFN-k71zEhsGz89p2sRAEmYN4fVq8_KGn_ksM';
 
-  function loadAll(){
-    try{
-      const saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
-      if(Array.isArray(saved)) return saved;
-    }catch(e){}
-    return [];
-  }
-  function saveAll(list){
-    try{ localStorage.setItem(STORE_KEY, JSON.stringify(list)); }catch(e){}
+  function supaHeaders(extra){
+    return Object.assign({
+      'apikey': SUPA_KEY,
+      'Authorization': 'Bearer ' + SUPA_KEY
+    }, extra || {});
   }
   function jsonResp(data, status=200){
     return new Response(JSON.stringify(data), {
       status,
       headers: {'Content-Type':'application/json; charset=utf-8'}
     });
+  }
+  function parseTotal(resp, fallbackLen){
+    const cr = resp.headers.get('content-range') || '';
+    const m = cr.match(/\/(\d+)$/);
+    return m ? parseInt(m[1], 10) : fallbackLen;
   }
   function readFileDataUrl(file){
     return new Promise((resolve)=>{
@@ -29,6 +29,32 @@
       r.readAsDataURL(file);
     });
   }
+  function compressImage(file){
+    return new Promise((resolve)=>{
+      const reader = new FileReader();
+      reader.onerror = ()=>resolve(null);
+      reader.onload = ()=>{
+        const img = new Image();
+        img.onerror = ()=>resolve(reader.result);
+        img.onload = ()=>{
+          const maxDim = 1000;
+          let w = img.width, h = img.height;
+          if(w > maxDim || h > maxDim){
+            if(w >= h){ h = Math.round(h * maxDim / w); w = maxDim; }
+            else { w = Math.round(w * maxDim / h); h = maxDim; }
+          }
+          const c = document.createElement('canvas');
+          c.width = w; c.height = h;
+          const ctx = c.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          try{ resolve(c.toDataURL('image/jpeg', 0.78)); }
+          catch(e){ resolve(reader.result); }
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
 
   const origFetch = window.fetch.bind(window);
   window.fetch = async function(input, init){
@@ -36,23 +62,37 @@
     const method = ((init && init.method) || 'GET').toUpperCase();
 
     if(urlStr === '/api/count'){
-      return jsonResp({count: loadAll().length});
+      const r = await origFetch(SUPA_URL + '/rest/v1/contributions?select=id&limit=1', {
+        headers: supaHeaders({'Prefer':'count=exact'})
+      });
+      if(!r.ok) return jsonResp({error:'تعذّر تحميل العدد.'}, r.status);
+      return jsonResp({count: parseTotal(r, 0)});
     }
+
     if(urlStr === '/api/visit'){
-      let v = 1;
-      try{
-        const prev = parseInt(localStorage.getItem(VISIT_KEY) || '0', 10);
-        v = (isNaN(prev) ? 0 : prev) + 1;
-        localStorage.setItem(VISIT_KEY, String(v));
-      }catch(e){}
-      return jsonResp({count: v});
+      const r = await origFetch(SUPA_URL + '/rest/v1/rpc/increment_visits', {
+        method: 'POST',
+        headers: supaHeaders({'Content-Type':'application/json'}),
+        body: '{}'
+      });
+      if(!r.ok) return jsonResp({count: 1});
+      const val = await r.json();
+      return jsonResp({count: Number(val) || 1});
     }
+
     if(urlStr.startsWith('/api/contributions') && method === 'GET'){
       const m = urlStr.match(/offset=(\d+)/);
       const offset = m ? parseInt(m[1], 10) : 0;
-      const all = loadAll();
-      return jsonResp({count: all.length, items: all.slice(offset, offset + 24)});
+      const r = await origFetch(
+        SUPA_URL + '/rest/v1/contributions?select=id,kind,name,participant_role,message,media_type,media_data,created_at&order=created_at.desc&limit=24&offset=' + offset,
+        { headers: supaHeaders({'Prefer':'count=exact'}) }
+      );
+      if(!r.ok) return jsonResp({error:'تعذّر تحميل المشاركات.'}, r.status);
+      const items = await r.json();
+      const count = parseTotal(r, items.length);
+      return jsonResp({count, items});
     }
+
     if(urlStr === '/api/contributions' && method === 'POST'){
       const fd = init && init.body;
       const name = String((fd && fd.get && fd.get('name')) || '').trim();
@@ -61,35 +101,60 @@
       const role = String((fd && fd.get && fd.get('participant_role')) || '').trim();
       const message = String((fd && fd.get && fd.get('message')) || '').trim();
       const file = fd && fd.get && fd.get('media');
-      const id = 'u-' + Date.now();
       let mediaType = null;
+      let mediaData = null;
+
       if(file && file.size){
-        mediaType = file.type || 'image/jpeg';
-        if(file.size <= 2 * 1024 * 1024){
-          MEDIA_MAP[id] = await readFileDataUrl(file);
+        mediaType = file.type || 'application/octet-stream';
+        if(mediaType.startsWith('image/')){
+          mediaData = await compressImage(file);
+          mediaType = 'image/jpeg';
+        } else if(file.size > 3 * 1024 * 1024){
+          return jsonResp({error:'حجم الملف كبير للإرسال السحابي؛ يرجى اختيار ملف أصغر من ٣ ميغابايت.'}, 400);
         } else {
-          MEDIA_MAP[id] = URL.createObjectURL(file);
+          mediaData = await readFileDataUrl(file);
         }
       }
-      const item = {id, kind, name, participant_role: role, message, media_type: mediaType, media_data: MEDIA_MAP[id] || null};
-      const all = loadAll();
-      all.unshift(item);
-      saveAll(all);
-      return jsonResp(item, 200);
+
+      const payload = {
+        kind,
+        name,
+        participant_role: role,
+        message,
+        media_type: mediaType,
+        media_data: mediaData
+      };
+      const r = await origFetch(SUPA_URL + '/rest/v1/contributions', {
+        method: 'POST',
+        headers: supaHeaders({'Content-Type':'application/json', 'Prefer':'return=representation'}),
+        body: JSON.stringify(payload)
+      });
+      if(!r.ok){
+        return jsonResp({error:'تعذّر حفظ المشاركة، حاولي مرة أخرى.'}, r.status);
+      }
+      const rows = await r.json();
+      return jsonResp(Array.isArray(rows) ? rows[0] : rows, 200);
     }
+
     if(urlStr.startsWith('/api/contributions/') && method === 'DELETE'){
       const id = decodeURIComponent(urlStr.slice('/api/contributions/'.length));
-      const all = loadAll().filter(x => x.id !== id);
-      saveAll(all);
+      const code = (init && init.headers && (init.headers['X-Reply-Delete-Code'] || init.headers['x-reply-delete-code'])) || '';
+      const r = await origFetch(SUPA_URL + '/rest/v1/rpc/delete_contribution', {
+        method: 'POST',
+        headers: supaHeaders({'Content-Type':'application/json'}),
+        body: JSON.stringify({target_id: id, secret_code: String(code).trim()})
+      });
+      if(!r.ok) return jsonResp({error:'تعذّر حذف الرد.'}, r.status);
+      const deleted = await r.json();
+      if(!deleted) return jsonResp({error:'رمز حذف الردود غير صحيح.'}, 403);
       return jsonResp({ok:true});
     }
+
     return origFetch(input, init);
   };
 
   window.__resolveLocalMedia = function(item){
-    if(item && item.media_data) return item.media_data;
-    if(item && MEDIA_MAP[item.id]) return MEDIA_MAP[item.id];
-    return '';
+    return (item && item.media_data) ? item.media_data : '';
   };
 })();
 
