@@ -1,35 +1,15 @@
 /* Static GitHub Pages API adapter for متوسطة وثانوية الحقو والتربية الفكرية */
 (function(){
-  const STORE_KEY = 'alhaqw_yamal_contributions_v1';
-  const VISIT_KEY = 'alhaqw_yamal_visits_v1';
+  const STORE_KEY = 'alhaqw_yamal_contributions_v2';
+  const VISIT_KEY = 'alhaqw_yamal_visits_v2';
   const MEDIA_MAP = {};
-  const SEED = [
-    {id:'seed-1',kind:'message',name:'أ. عيده شيبان',participant_role:'مديرة المدرسة',message:'إلى جنودنا البواسل على ثغور الوطن، نفخر بكم وبعطائكم العظيم. أنتم درع الوطن وحصنه المنيع، حفظكم الله وردّكم سالمين غانمين.'},
-    {id:'seed-2',kind:'card',name:'منسوبات متوسطة وثانوية الحقو والتربية الفكرية',participant_role:'إدارة ومعلمات المدرسة',message:'يا مال العز نرددها بكل فخر، وجنودنا الأبطال يجسدونها كل يوم على أرض الميدان. دُمتُم عزًّا وفخرًا لهذا الوطن الغالي.'},
-    {id:'seed-3',kind:'message',name:'طالبات الصف الثالث ثانوي',participant_role:'متوسطة وثانوية الحقو',message:'في كل صباح نفتح كتبنا بأمان نرفع أكفّ الدعاء لكم. اللهم احفظ جنودنا وسدّد خطاهم وانصرهم.'},
-    {id:'seed-4',kind:'card',name:'طالبات برنامج التربية الفكرية',participant_role:'التربية الفكرية بالحقو',message:'شكرًا يا أبطالنا لأنكم تحمون بلادنا ومدرستنا. نحبكم كثيرًا وندعو الله أن يحفظكم دائمًا 🇸🇦💚'},
-    {id:'seed-5',kind:'message',name:'طالبات الصف الثاني متوسط',participant_role:'متوسطة وثانوية الحقو',message:'أنتم فخرنا وسندنا، وبفضلكم ننعم بالأمن والطمأنينة في كل شبر من مملكتنا الحبيبة.'},
-    {id:'seed-6',kind:'card',name:'طالبات الصف الأول ثانوي',participant_role:'متوسطة وثانوية الحقو',message:'من الحقو وتعليم جازان نرسل لكم باقات الشكر والامتنان ودعوات لا تنقطع في كل صلاة.'},
-    {id:'seed-7',kind:'message',name:'طالبات الصف الأول متوسط',participant_role:'متوسطة وثانوية الحقو',message:'اللهم كن لجنودنا البواسل عونًا وحافظًا، وثبّت أقدامهم، وأعدهم إلى أهاليهم سالمين منصورين.'},
-    {id:'seed-8',kind:'card',name:'طالبات الصف الثالث متوسط',participant_role:'متوسطة وثانوية الحقو',message:'نعاهدكم أن نردّ جميلكم باجتهادنا في العلم وخدمة وطننا الغالي المملكة العربية السعودية.'},
-    {id:'seed-9',kind:'message',name:'لجنة الشراكة المجتمعية',participant_role:'تعليم جازان',message:'كل كلمات الشكر تقف عاجزة أمام تضحياتكم العظيمة. أنتم تاج على رؤوسنا وفخر للأجيال.'},
-    {id:'seed-10',kind:'card',name:'أمهات وطالبات الحقو',participant_role:'شراكة الأسرة والمدرسة',message:'بارك الله في جهودكم وحماكم من كل سوء، ودام عزّك يا وطن العزّ والشموخ.'},
-    {id:'seed-11',kind:'message',name:'نورة محمد',participant_role:'طالبة',message:'اللهم احفظ جنودنا المرابطين على الحدود وردّهم إلى أهلهم سالمين غانمين.'},
-    {id:'seed-12',kind:'card',name:'سارة علي',participant_role:'طالبة',message:'بفضلكم نذهب إلى مدرستنا مطمئنات، شكرًا من أعماق القلب يا حماة الوطن.'},
-    {id:'seed-13',kind:'message',name:'ريم عبدالله',participant_role:'طالبة',message:'يا مال العز نرددها، وجنودنا الأبطال يجسدونها بالبطولة والفداء كل يوم.'},
-    {id:'seed-14',kind:'card',name:'شهد خالد',participant_role:'طالبة',message:'حفظ الله مملكتنا الغالية وقيادتنا الرشيدة وجنودنا البواسل في كل مكان.'},
-    {id:'seed-15',kind:'message',name:'ليان إبراهيم',participant_role:'طالبة',message:'فخورون بكم يا أبطال الحد الجنوبي، دعواتنا ترافقكم في كل وقت.'},
-    {id:'seed-16',kind:'card',name:'جود حسن',participant_role:'طالبة',message:'أنتم رمز الشجاعة والوفاء، جزاكم الله عن الوطن وأهله خير الجزاء.'},
-    {id:'seed-17',kind:'message',name:'مريم يحيى',participant_role:'معلمة',message:'نغرس في قلوب طالباتنا حب الوطن والامتنان لجنودنا البواسل، حفظكم الله.'},
-    {id:'seed-18',kind:'card',name:'فاطمة أحمد',participant_role:'ولية أمر',message:'شكرًا لمن يسهرون لننام بأمان، حفظكم الله بعينه التي لا تنام.'}
-  ];
 
   function loadAll(){
     try{
       const saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
-      if(Array.isArray(saved) && saved.length) return saved;
+      if(Array.isArray(saved)) return saved;
     }catch(e){}
-    return SEED.slice();
+    return [];
   }
   function saveAll(list){
     try{ localStorage.setItem(STORE_KEY, JSON.stringify(list)); }catch(e){}
@@ -59,10 +39,10 @@
       return jsonResp({count: loadAll().length});
     }
     if(urlStr === '/api/visit'){
-      let v = 606;
+      let v = 1;
       try{
-        const prev = parseInt(localStorage.getItem(VISIT_KEY) || '605', 10);
-        v = (isNaN(prev) ? 605 : prev) + 1;
+        const prev = parseInt(localStorage.getItem(VISIT_KEY) || '0', 10);
+        v = (isNaN(prev) ? 0 : prev) + 1;
         localStorage.setItem(VISIT_KEY, String(v));
       }catch(e){}
       return jsonResp({count: v});
